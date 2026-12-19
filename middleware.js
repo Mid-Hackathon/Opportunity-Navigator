@@ -3,16 +3,15 @@ import { NextResponse } from "next/server";
 
 export async function middleware(request) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabasePublishableKey =
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  if (!supabaseUrl || !supabasePublishableKey) {
+  if (!supabaseUrl || !supabaseAnonKey) {
     throw new Error("Missing public Supabase environment variables.");
   }
 
   let response = NextResponse.next({ request });
 
-  const supabase = createServerClient(supabaseUrl, supabasePublishableKey, {
+  const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
     cookies: {
       getAll() {
         return request.cookies.getAll();
@@ -34,11 +33,33 @@ export async function middleware(request) {
     data: { user },
   } = await supabase.auth.getUser();
   const pathname = request.nextUrl.pathname;
-  const isPublicPage = ["/", "/login", "/signup"].includes(pathname);
+  const isAuthPage = ["/login", "/signup"].includes(pathname);
+  const isPublicPage = [
+    "/",
+    "/login",
+    "/signup",
+    "/forgot-password",
+    "/reset-password",
+  ].includes(pathname);
   const isApiRoute = pathname.startsWith("/api/");
 
+  let redirectResponse;
+
+  if (user && isAuthPage) {
+    redirectResponse = NextResponse.redirect(
+      new URL("/dashboard", request.url),
+    );
+  }
+
   if (!user && !isPublicPage && !isApiRoute) {
-    return NextResponse.redirect(new URL("/login", request.url));
+    redirectResponse = NextResponse.redirect(new URL("/login", request.url));
+  }
+
+  if (redirectResponse) {
+    response.cookies.getAll().forEach((cookie) => {
+      redirectResponse.cookies.set(cookie);
+    });
+    return redirectResponse;
   }
 
   return response;
