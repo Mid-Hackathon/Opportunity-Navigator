@@ -36,6 +36,7 @@ export default function AuthForm({ mode }) {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
 
   const isSignup = mode === "signup";
   const isLogin = mode === "login";
@@ -122,6 +123,29 @@ export default function AuthForm({ mode }) {
     }
   }
 
+  async function handleGoogleSignIn() {
+    setError("");
+    setGoogleLoading(true);
+
+    try {
+      const supabase = createClient();
+      const { error: oauthError } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+        },
+      });
+
+      if (oauthError) {
+        setError(`Google sign-in failed. ${getAuthErrorMessage(oauthError)}`);
+      }
+    } catch (requestError) {
+      setError(`Google sign-in failed. ${getAuthErrorMessage(requestError)}`);
+    } finally {
+      setGoogleLoading(false);
+    }
+  }
+
   const submitLabel = isSignup
     ? "Create account"
     : isLogin
@@ -202,12 +226,30 @@ export default function AuthForm({ mode }) {
         )}
         <button
           type="submit"
-          disabled={loading}
+          disabled={loading || googleLoading}
           className="w-full rounded-lg bg-emerald-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading ? loadingLabel : submitLabel}
         </button>
       </form>
+
+      {(isLogin || isSignup) && (
+        <>
+          <div className="my-6 flex items-center gap-3 text-sm text-slate-500">
+            <span className="h-px flex-1 bg-slate-200" />
+            <span>or</span>
+            <span className="h-px flex-1 bg-slate-200" />
+          </div>
+          <button
+            type="button"
+            onClick={handleGoogleSignIn}
+            disabled={loading || googleLoading}
+            className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {googleLoading ? "Connecting to Google..." : "Continue with Google"}
+          </button>
+        </>
+      )}
 
       {isLogin && (
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm">
