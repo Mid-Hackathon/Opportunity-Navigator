@@ -1,7 +1,19 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 
+const EXAMPLES = [
+  "europe mein fully funded masters",
+  "phd scholarship in china",
+  "masters in germany",
+  "scholarships for computer science",
+];
+
+function daysLeft(deadline) {
+  if (!deadline) return null;
+  const end = new Date(`${deadline}T23:59:59`);
+  return Math.ceil((end - new Date()) / (1000 * 60 * 60 * 24));
+}
 
 export default function SearchPage() {
   const [query, setQuery] = useState("");
@@ -18,12 +30,48 @@ export default function SearchPage() {
   const [searched, setSearched] = useState(false);
   const [error, setError] = useState("");
 
-  async function handleSearch() {
+  const [savedIds, setSavedIds] = useState([]);
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [saveMsg, setSaveMsg] = useState("");
+
+  useEffect(() => {
+    fetch("/api/search/saved")
+      .then((r) => r.json())
+      .then((d) => {
+        setLoggedIn(Boolean(d.loggedIn));
+        setSavedIds(d.ids || []);
+      })
+      .catch(() => {});
+  }, []);
+
+  async function toggleSave(id) {
+    if (!loggedIn) {
+      setSaveMsg("Please log in to save opportunities.");
+      return;
+    }
+    setSaveMsg("");
+    const isSaved = savedIds.includes(id);
+    const res = await fetch("/api/search/saved", {
+      method: isSaved ? "DELETE" : "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ opportunityId: id }),
+    });
+    if (res.ok) {
+      setSavedIds(
+        isSaved ? savedIds.filter((x) => x !== id) : [...savedIds, id]
+      );
+    } else {
+      setSaveMsg("Could not save. Please try again.");
+    }
+  }
+
+  async function handleSearch(text) {
+    const q = typeof text === "string" ? text : query;
     setLoading(true);
     setError("");
     try {
       const params = new URLSearchParams();
-      params.set("q", query);
+      params.set("q", q);
       if (level) params.set("level", level);
       if (category) params.set("category", category);
       if (fundedOnly) params.set("funded", "true");
@@ -85,9 +133,34 @@ export default function SearchPage() {
         placeholder="e.g. europe mein fully funded masters"
         style={{ width: "70%", padding: 8 }}
       />
-      <button onClick={handleSearch} style={{ padding: 8, marginLeft: 8 }}>
+      <button
+        onClick={() => handleSearch()}
+        style={{ padding: 8, marginLeft: 8 }}
+      >
         Search
       </button>
+
+      <div style={{ marginTop: 10, display: "flex", flexWrap: "wrap", gap: 6 }}>
+        {EXAMPLES.map((ex) => (
+          <button
+            key={ex}
+            onClick={() => {
+              setQuery(ex);
+              handleSearch(ex);
+            }}
+            style={{
+              border: "1px solid #888",
+              borderRadius: 12,
+              padding: "2px 10px",
+              fontSize: 13,
+              background: "transparent",
+              cursor: "pointer",
+            }}
+          >
+            {ex}
+          </button>
+        ))}
+      </div>
 
       <div
         style={{
@@ -98,21 +171,33 @@ export default function SearchPage() {
           gap: 6,
         }}
       >
-        <select value={level} onChange={(e) => setLevel(e.target.value)} style={selectStyle}>
+        <select
+          value={level}
+          onChange={(e) => setLevel(e.target.value)}
+          style={selectStyle}
+        >
           <option value="">All levels</option>
           <option value="BS">Bachelors (BS)</option>
           <option value="MS">Masters (MS)</option>
           <option value="PhD">PhD</option>
         </select>
 
-        <select value={category} onChange={(e) => setCategory(e.target.value)} style={selectStyle}>
+        <select
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          style={selectStyle}
+        >
           <option value="">All types</option>
           <option value="scholarship">Scholarship</option>
           <option value="internship">Internship</option>
           <option value="exchange">Exchange</option>
         </select>
 
-        <select value={sort} onChange={(e) => setSort(e.target.value)} style={selectStyle}>
+        <select
+          value={sort}
+          onChange={(e) => setSort(e.target.value)}
+          style={selectStyle}
+        >
           <option value="relevance">Sort: Relevance</option>
           <option value="deadline">Sort: Deadline (soonest)</option>
         </select>
@@ -142,6 +227,7 @@ export default function SearchPage() {
 
       {loading && <p>Searching...</p>}
       {error && <p style={{ color: "red" }}>{error}</p>}
+      {saveMsg && <p style={{ color: "#e8a33d" }}>{saveMsg}</p>}
 
       {chips.length > 0 && (
         <div style={{ marginTop: 12 }}>
@@ -200,6 +286,16 @@ export default function SearchPage() {
             {opp.is_active === false && (
               <span style={{ fontSize: 12, color: "#c66" }}>(Closed)</span>
             )}
+            {opp.is_active !== false &&
+              daysLeft(opp.deadline) !== null &&
+              daysLeft(opp.deadline) >= 0 &&
+              daysLeft(opp.deadline) <= 30 && (
+                <span
+                  style={{ fontSize: 12, color: "#e8a33d", marginLeft: 6 }}
+                >
+                  Closing soon · {daysLeft(opp.deadline)} days left
+                </span>
+              )}
           </h3>
           <p style={{ margin: "4px 0", opacity: 0.7 }}>
             {opp.organization} · {opp.country}
@@ -213,19 +309,42 @@ export default function SearchPage() {
             <b>Deadline:</b> {opp.deadline || "Not announced"}
           </p>
           <p>{opp.description}</p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 8 }}>
+
+          <div
+            style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 8 }}
+          >
             <Link
               href={`/opportunities/${opp.id}/eligibility`}
-              style={{ border: "1px solid #4a90e2", borderRadius: 6, padding: "6px 12px" }}
+              style={{
+                border: "1px solid #4a90e2",
+                borderRadius: 6,
+                padding: "6px 12px",
+              }}
             >
               Check eligibility
             </Link>
             <Link
               href={`/opportunities/${opp.id}/gap`}
-              style={{ border: "1px solid #4a90e2", borderRadius: 6, padding: "6px 12px" }}
+              style={{
+                border: "1px solid #4a90e2",
+                borderRadius: 6,
+                padding: "6px 12px",
+              }}
             >
               Gap analysis
             </Link>
+            <button
+              onClick={() => toggleSave(opp.id)}
+              style={{
+                border: "1px solid #888",
+                borderRadius: 6,
+                padding: "6px 12px",
+                background: "transparent",
+                cursor: "pointer",
+              }}
+            >
+              {savedIds.includes(opp.id) ? "★ Saved" : "☆ Save"}
+            </button>
             {opp.apply_url && (
               <a
                 href={opp.apply_url}
