@@ -1,0 +1,29 @@
+import { NextResponse } from "next/server";
+import { createClient } from "../../../lib/supabase/server";
+
+function redirectToLogin(request) {
+  const loginUrl = new URL("/login", request.url);
+  loginUrl.searchParams.set("error", "google_signin_failed");
+  return NextResponse.redirect(loginUrl);
+}
+
+export async function GET(request) {
+  const code = new URL(request.url).searchParams.get("code");
+
+  if (!code) {
+    return redirectToLogin(request);
+  }
+
+  try {
+    const supabase = await createClient();
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+
+    if (error) {
+      return redirectToLogin(request);
+    }
+
+    return NextResponse.redirect(new URL("/dashboard", request.url));
+  } catch {
+    return redirectToLogin(request);
+  }
+}

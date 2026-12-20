@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import AuthCard from "../auth-card";
 import AuthForm from "../auth-form";
+import OAuthErrorMessage from "../oauth-error-message";
 import PasswordUpdatedMessage from "../password-updated-message";
 
 export default function LoginPage() {
@@ -11,6 +12,7 @@ export default function LoginPage() {
     >
       <Suspense fallback={null}>
         <PasswordUpdatedMessage />
+        <OAuthErrorMessage />
       </Suspense>
       <AuthForm mode="login" />
     </AuthCard>

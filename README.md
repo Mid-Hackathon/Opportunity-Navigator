@@ -24,6 +24,10 @@ Supabase.
    and `AI_API_KEY` server-side for existing server integrations, and never
    commit real credentials. `.env.local` is ignored by git.
 
+   To enable Google sign-in, configure the Google provider in Supabase Auth
+   with your OAuth credentials, add Supabase's callback URL in Google Cloud,
+   and add your app's `/auth/callback` URL to Supabase's allowed redirect URLs.
+
 3. Start the development server:
 
    ```bash

@@ -40,6 +40,7 @@ export async function middleware(request) {
     "/signup",
     "/forgot-password",
     "/reset-password",
+    "/auth/callback",
     "/search",
     "/api/search",
   ];
