@@ -1,25 +1,8 @@
-import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "../../lib/supabase/server";
-import CompleteProfileButton from "./complete-profile-button";
+import ProfileForm from "./profile-form";
 
-export default function ProfilePage() {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
-      <Suspense
-        fallback={
-          <section className="w-full max-w-xl rounded-2xl bg-white p-6 shadow-lg shadow-slate-200/70 sm:p-8">
-            <p className="text-sm text-slate-600">Loading your profile...</p>
-          </section>
-        }
-      >
-        <ProfileContent />
-      </Suspense>
-    </main>
-  );
-}
-
-async function ProfileContent() {
+export default async function ProfilePage() {
   const supabase = await createClient();
   const {
     data: { user },
@@ -29,14 +12,25 @@ async function ProfileContent() {
     redirect("/login");
   }
 
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select(
+      "full_name, education_level, institution, major, cgpa, graduation_year, skills, interests, country, bio",
+    )
+    .eq("id", user.id)
+    .maybeSingle();
+
   return (
-    <section className="w-full max-w-xl rounded-2xl bg-white p-6 shadow-lg shadow-slate-200/70 sm:p-8">
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-        Complete your profile (coming soon)
-      </h1>
-      <div className="mt-6">
-        <CompleteProfileButton />
+    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
+      <div className="w-full max-w-2xl rounded-2xl bg-white p-8 shadow-sm">
+        <h1 className="mb-1 text-2xl font-bold text-slate-900">
+          Complete your profile
+        </h1>
+        <p className="mb-6 text-sm text-slate-600">
+          We use this to recommend scholarships and internships that fit you.
+        </p>
+        <ProfileForm initialProfile={profile} />
       </div>
-    </section>
+    </main>
   );
 }
