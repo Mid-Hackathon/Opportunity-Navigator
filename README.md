@@ -46,6 +46,8 @@ app/
   (auth)/reset-password/
   dashboard/          Protected account dashboard
   api/                Eligibility and other API routes
+  opportunities/      Protected opportunity gap analysis
+  progress/           Protected improvement progress tracker
   eligibility/        Eligibility page
   share/              Public, read-only eligibility results
   gap-analyzer/       Gap analyzer page
@@ -53,9 +55,16 @@ app/
   search/             Opportunity search page
 database/             Database assets and migrations
 lib/supabase/         Browser, server, and admin Supabase clients
+lib/eligibility.js    Eligibility checks
+lib/gap.js            Requirement matching and improvement-step suggestions
 scripts/              Project scripts
 middleware.js         Supabase session refresh and page protection
 ```
+
+Use an opportunity's `/opportunities/[id]/gap` page to compare its requirements
+with your profile, get rule-based improvement suggestions, and update step
+statuses. The `/progress` page summarizes completed steps across analyzed
+opportunities.
 
 Eligibility checks compare a signed-in student's profile with an opportunity's
 structured requirements. Results can be shared through a public link; shared
