@@ -34,6 +34,7 @@ export default function RecommendationsPage() {
 }
 
 async function RecommendationsContent() {
+  await connection();
   const supabase = await createClient();
   const {
     data: { user },
