@@ -77,6 +77,7 @@ async function DashboardContent() {
   ];
 
   const actions = [
+    { href: "/search", title: "Search opportunities", text: "Find scholarships and internships" },
     { href: "/profile/recommendations", title: "My recommendations", text: "See all ranked matches" },
     { href: "/profile", title: "Edit profile", text: "Update details or upload your CV" },
     { href: "/progress", title: "Gap analysis", text: "Track how to close your gaps" },
@@ -100,6 +101,7 @@ async function DashboardContent() {
                   .join(" · ") || user.email}
           </p>
         </div>
+
         <LogoutButton />
       </div>
 
