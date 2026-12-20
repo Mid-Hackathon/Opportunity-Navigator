@@ -34,7 +34,8 @@ export async function middleware(request) {
     data: { user },
   } = await supabase.auth.getUser();
   const pathname = request.nextUrl.pathname;
-  const isPublicPage = [
+  const isAuthPage = ["/login", "/signup"].includes(pathname);
+  const publicRoutes = [
     "/",
     "/search",
     "/login",
@@ -43,12 +44,22 @@ export async function middleware(request) {
     "/reset-password",
     "/auth/callback",
     "/api/search",
-  ].includes(pathname);
+  ];
+  const isPublicRoute =
+    publicRoutes.includes(pathname) ||
+    pathname.startsWith("/search/") ||
+    pathname.startsWith("/api/search/");
   const isApiRoute = pathname.startsWith("/api/");
 
   let redirectResponse;
 
-  if (!user && !isPublicPage && !isApiRoute) {
+  if (user && isAuthPage) {
+    redirectResponse = NextResponse.redirect(
+      new URL("/dashboard", request.url),
+    );
+  }
+
+  if (!user && !isPublicRoute && !isApiRoute) {
     redirectResponse = NextResponse.redirect(new URL("/login", request.url));
   }
 
