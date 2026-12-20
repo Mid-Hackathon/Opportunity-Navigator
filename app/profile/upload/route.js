@@ -53,7 +53,10 @@ ${text.slice(0, 15000)}`;
     },
   );
 
-  if (!response.ok) throw new Error(`AI request failed (${response.status}).`);
+  if (!response.ok) {
+    const detail = await response.text();
+    throw new Error(`AI request failed (${response.status}): ${detail.slice(0, 300)}`);
+  }
   const data = await response.json();
   const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
   return JSON.parse(raw.replace(/```json|```/g, "").trim());
@@ -143,10 +146,20 @@ export async function POST(request) {
     if (!text || text.trim().length < 30) {
       warning = "We could not read text from this file (it may be a scanned image).";
     } else {
-      extracted = cleanProfile(await extractProfile(text));
+            let raw;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          raw = await extractProfile(text);
+          break;
+        } catch (err) {
+          if (attempt === 2) throw err;
+          await new Promise((resolve) => setTimeout(resolve, 1500));
+        }
+      }
+      extracted = cleanProfile(raw);
     }
-  } catch {
-    warning = "File saved, but auto-fill failed. Please fill the form manually.";
+  } catch (err) {
+    console.error("AUTOFILL ERROR:", err);
   }
 
   const { error: dbError } = await supabase.from("documents").insert({
