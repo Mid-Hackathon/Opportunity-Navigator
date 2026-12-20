@@ -45,6 +45,7 @@ app/
   (auth)/forgot-password/
   (auth)/reset-password/
   dashboard/          Protected account dashboard
+  profile/            Temporary profile-completion page
   api/                API route placeholders
   eligibility/        Eligibility page
   gap-analyzer/       Gap analyzer page
@@ -55,6 +56,10 @@ lib/supabase/         Browser, server, and admin Supabase clients
 scripts/              Project scripts
 middleware.js         Supabase session refresh and page protection
 ```
+
+After login or signup, users with an incomplete profile are sent to the
+temporary `/profile` page. Its completion button is a placeholder until the
+profile form is added.
 
 ## Team workflow
 
