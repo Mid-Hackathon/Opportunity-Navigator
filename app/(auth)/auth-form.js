@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { getAuthErrorMessage } from "../../lib/auth-errors";
+import { getProfileDestination } from "../../lib/profile";
 import { createClient } from "../../lib/supabase/client";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -113,7 +114,11 @@ export default function AuthForm({ mode }) {
       } else if (isResetPassword) {
         router.replace("/login?passwordUpdated=1");
       } else {
-        router.replace("/dashboard");
+        const destination = await getProfileDestination(
+          supabase,
+          result.data?.user?.id,
+        );
+        router.replace(destination);
         router.refresh();
       }
     } catch (requestError) {

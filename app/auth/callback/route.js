@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getProfileDestination } from "../../../lib/profile";
 import { createClient } from "../../../lib/supabase/server";
 
 function redirectToLogin(request) {
@@ -16,13 +17,17 @@ export async function GET(request) {
 
   try {
     const supabase = await createClient();
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.exchangeCodeForSession(code);
 
     if (error) {
       return redirectToLogin(request);
     }
 
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+    const destination = await getProfileDestination(supabase, user?.id);
+    return NextResponse.redirect(new URL(destination, request.url));
   } catch {
     return redirectToLogin(request);
   }
