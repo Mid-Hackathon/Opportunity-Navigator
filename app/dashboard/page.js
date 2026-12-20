@@ -101,7 +101,6 @@ async function DashboardContent() {
                   .join(" · ") || user.email}
           </p>
         </div>
-
         <LogoutButton />
       </div>
 

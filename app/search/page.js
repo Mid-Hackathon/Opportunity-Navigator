@@ -15,9 +15,6 @@ function daysLeft(deadline) {
   return Math.ceil((end - new Date()) / (1000 * 60 * 60 * 24));
 }
 
-const fieldClass =
-  "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100";
-
 export default function SearchPage() {
   const [query, setQuery] = useState("");
   const [level, setLevel] = useState("");
@@ -124,49 +121,27 @@ export default function SearchPage() {
     : [];
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900">
-      <div className="mx-auto w-full max-w-3xl">
-        <p className="text-sm font-semibold tracking-wide text-emerald-700">
-          Opportunity Navigator
-        </p>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+    <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-800 sm:px-6 sm:py-10">
+      <div className="mx-auto w-full max-w-5xl space-y-6">
+        <section className="rounded-2xl bg-white p-5 shadow-lg shadow-slate-200/70 sm:p-8">
+          <p className="text-sm font-semibold tracking-wide text-emerald-700">
+            Opportunity Navigator
+          </p>
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Search Opportunities
           </h1>
-          <nav className="flex flex-wrap items-center gap-4 text-sm font-semibold">
-            <Link
-              href="/dashboard"
-              className="text-emerald-700 underline hover:text-emerald-800"
-            >
-              Dashboard
-            </Link>
-            <Link
-              href="/profile"
-              className="text-emerald-700 underline hover:text-emerald-800"
-            >
-              My profile
-            </Link>
-            <Link
-              href="/progress"
-              className="text-emerald-700 underline hover:text-emerald-800"
-            >
-              My progress
-            </Link>
-          </nav>
-        </div>
 
-        <section className="mt-6 rounded-2xl bg-white p-5 shadow-lg shadow-slate-200/70 sm:p-6">
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSearch()}
               placeholder="e.g. europe mein fully funded masters"
-              className={`${fieldClass} w-full flex-1 py-3 text-base placeholder:text-slate-400`}
+              className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 shadow-sm outline-none placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
             />
             <button
               onClick={() => handleSearch()}
-              className="rounded-lg bg-emerald-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800"
+              className="rounded-xl bg-emerald-700 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
             >
               Search
             </button>
@@ -180,18 +155,21 @@ export default function SearchPage() {
                   setQuery(ex);
                   handleSearch(ex);
                 }}
-                className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800 transition hover:bg-emerald-100"
+                className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-600 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800"
               >
                 {ex}
               </button>
             ))}
           </div>
+        </section>
 
-          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5">
+        <section className="rounded-2xl bg-white p-5 shadow-lg shadow-slate-200/70 sm:p-6">
+          <h2 className="text-base font-semibold text-slate-900">Filters</h2>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
             <select
               value={level}
               onChange={(e) => setLevel(e.target.value)}
-              className={fieldClass}
+              className="min-w-[9rem] flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 sm:flex-none"
             >
               <option value="">All levels</option>
               <option value="BS">Bachelors (BS)</option>
@@ -202,7 +180,7 @@ export default function SearchPage() {
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className={fieldClass}
+              className="min-w-[9rem] flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 sm:flex-none"
             >
               <option value="">All types</option>
               <option value="scholarship">Scholarship</option>
@@ -213,35 +191,35 @@ export default function SearchPage() {
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className={fieldClass}
+              className="min-w-[10rem] flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 sm:flex-none"
             >
               <option value="relevance">Sort: Relevance</option>
               <option value="deadline">Sort: Deadline (soonest)</option>
             </select>
 
-            <label className="flex items-center gap-2 text-sm text-slate-700">
+            <label className="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-sm text-slate-700">
               <input
                 type="checkbox"
                 checked={fundedOnly}
                 onChange={(e) => setFundedOnly(e.target.checked)}
-                className="h-4 w-4 accent-emerald-700"
+                className="size-4 accent-emerald-700"
               />
               Fully funded only
             </label>
 
-            <label className="flex items-center gap-2 text-sm text-slate-700">
+            <label className="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-sm text-slate-700">
               <input
                 type="checkbox"
                 checked={includeClosed}
                 onChange={(e) => setIncludeClosed(e.target.checked)}
-                className="h-4 w-4 accent-emerald-700"
+                className="size-4 accent-emerald-700"
               />
               Include closed
             </label>
 
             <button
               onClick={resetFilters}
-              className="text-sm font-semibold text-emerald-700 underline hover:text-emerald-800"
+              className="rounded-xl px-3 py-2.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50 hover:text-emerald-800"
             >
               Reset
             </button>
@@ -249,28 +227,27 @@ export default function SearchPage() {
         </section>
 
         {loading && (
-          <p className="mt-5 text-sm text-slate-600">Searching...</p>
+          <p className="rounded-xl bg-white p-4 text-sm text-slate-600 shadow-sm shadow-slate-200/70">
+            Searching...
+          </p>
         )}
         {error && (
-          <p
-            role="alert"
-            className="mt-5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700"
-          >
+          <p className="rounded-xl bg-rose-50 p-4 text-sm text-rose-800" role="alert">
             {error}
           </p>
         )}
         {saveMsg && (
-          <p className="mt-5 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-800" role="status">
             {saveMsg}
           </p>
         )}
 
         {chips.length > 0 && (
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2">
             {chips.map((c) => (
               <span
                 key={c}
-                className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800"
+                className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-600 shadow-sm"
               >
                 {c}
               </span>
@@ -279,112 +256,99 @@ export default function SearchPage() {
         )}
 
         {summary && (
-          <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-6 text-emerald-900">
-            <b>AI summary:</b> {summary}
-          </div>
+          <section className="rounded-2xl bg-white p-5 shadow-lg shadow-slate-200/70 sm:p-6">
+            <p className="text-sm font-semibold text-slate-900">AI summary</p>
+            <p className="mt-2 leading-6 text-slate-600">{summary}</p>
+          </section>
         )}
 
         {!loading && searched && !error && shown.length === 0 && (
-          <p className="mt-6 text-sm text-slate-600">No results found.</p>
+          <p className="rounded-2xl bg-white p-8 text-center text-slate-600 shadow-lg shadow-slate-200/70">
+            No results found.
+          </p>
         )}
 
         {shown.length > 0 && (
-          <p className="mt-6 text-sm font-medium text-slate-500">
+          <p className="text-sm font-medium text-slate-600">
             {shown.length} results
           </p>
         )}
 
-        {shown.map((opp) => {
-          const days = daysLeft(opp.deadline);
-          return (
-            <article
-              key={opp.id}
-              className={`mt-4 rounded-2xl bg-white p-5 shadow-lg shadow-slate-200/70 sm:p-6 ${
-                opp.is_active === false ? "opacity-60" : ""
-              }`}
-            >
-              <h2 className="text-lg font-bold text-slate-900">
-                {opp.title}
-                {opp.is_active === false && (
-                  <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700">
-                    Closed
+        {shown.map((opp) => (
+          <article
+            key={opp.id}
+            className={`rounded-2xl bg-white p-5 shadow-lg shadow-slate-200/70 sm:p-6 ${
+              opp.is_active === false ? "opacity-60" : ""
+            }`}
+          >
+            <h3 className="text-lg font-semibold leading-6 text-slate-900">
+              {opp.title}{" "}
+              {opp.is_active === false && (
+                <span className="ml-1 inline-flex rounded-full bg-slate-100 px-2 py-0.5 align-middle text-xs font-medium text-slate-600">
+                  (Closed)
+                </span>
+              )}
+              {opp.is_active !== false &&
+                daysLeft(opp.deadline) !== null &&
+                daysLeft(opp.deadline) >= 0 &&
+                daysLeft(opp.deadline) <= 30 && (
+                  <span className="ml-2 inline-flex rounded-full bg-amber-50 px-2 py-0.5 align-middle text-xs font-medium text-amber-800">
+                    Closing soon · {daysLeft(opp.deadline)} days left
                   </span>
                 )}
-                {opp.is_active !== false &&
-                  days !== null &&
-                  days >= 0 &&
-                  days <= 30 && (
-                    <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
-                      Closing soon · {days} days left
-                    </span>
-                  )}
-              </h2>
-              <p className="mt-1 text-sm text-slate-500">
-                {opp.organization} · {opp.country}
-              </p>
+            </h3>
+            <p className="mt-2 text-sm text-slate-500">
+              {opp.organization} · {opp.country}
+            </p>
+            <p className="mt-4 text-sm text-slate-700">
+              <b className="font-semibold text-slate-900">Type:</b> {opp.category} &nbsp;{" "}
+              <b className="font-semibold text-slate-900">Levels:</b>{" "}
+              {(opp.levels || []).join(", ") || "-"}
+            </p>
+            <p className="mt-2 text-sm text-slate-700">
+              <b className="font-semibold text-slate-900">Funding:</b>{" "}
+              {opp.funding || "Not specified"} &nbsp;{" "}
+              <b className="font-semibold text-slate-900">Deadline:</b>{" "}
+              {opp.deadline || "Not announced"}
+            </p>
+            <p className="mt-4 leading-6 text-slate-600">{opp.description}</p>
 
-              <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
-                <div>
-                  <dt className="font-medium text-slate-500">Type</dt>
-                  <dd className="text-slate-900">{opp.category}</dd>
-                </div>
-                <div>
-                  <dt className="font-medium text-slate-500">Levels</dt>
-                  <dd className="text-slate-900">
-                    {(opp.levels || []).join(", ") || "-"}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-medium text-slate-500">Funding</dt>
-                  <dd className="text-slate-900">
-                    {opp.funding || "Not specified"}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-medium text-slate-500">Deadline</dt>
-                  <dd className="text-slate-900">
-                    {opp.deadline || "Not announced"}
-                  </dd>
-                </div>
-              </dl>
-
-              <p className="mt-4 text-sm leading-6 text-slate-700">
-                {opp.description}
-              </p>
-
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <Link
-                  href={`/opportunities/${opp.id}/eligibility`}
-                  className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800"
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Link
+                href={`/opportunities/${opp.id}/eligibility`}
+                className="inline-flex items-center justify-center rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
+              >
+                Check eligibility
+              </Link>
+              <Link
+                href={`/opportunities/${opp.id}/gap`}
+                className="inline-flex items-center justify-center rounded-xl border border-emerald-700 px-4 py-2.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
+              >
+                Gap analysis
+              </Link>
+              <button
+                onClick={() => toggleSave(opp.id)}
+                className={`inline-flex items-center justify-center rounded-xl border px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 ${
+                  savedIds.includes(opp.id)
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+                    : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                }`}
+              >
+                {savedIds.includes(opp.id) ? "★ Saved" : "☆ Save"}
+              </button>
+              {opp.apply_url && (
+                <a
+                  href={opp.apply_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center px-3 py-2.5 text-sm font-semibold text-emerald-700 transition hover:text-emerald-800"
                 >
-                  Check eligibility
-                </Link>
-                <Link
-                  href={`/opportunities/${opp.id}/gap`}
-                  className="rounded-lg border border-emerald-700 px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50"
-                >
-                  Gap analysis
-                </Link>
-                <button
-                  onClick={() => toggleSave(opp.id)}
-                  className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-                >
-                  {savedIds.includes(opp.id) ? "★ Saved" : "☆ Save"}
-                </button>
-                {opp.apply_url && (
-                  <a
-                    href={opp.apply_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-sm font-semibold text-emerald-700 underline hover:text-emerald-800"
-                  >
-                    Apply / Details →
-                  </a>
-                )}
-              </div>
-            </article>
-          );
-        })}
+                  Apply / Details →
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
       </div>
     </main>
   );
