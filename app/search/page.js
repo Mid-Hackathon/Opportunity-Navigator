@@ -125,7 +125,7 @@ export default function SearchPage() {
   return (
     <div style={{ maxWidth: 760, margin: "40px auto", padding: 16 }}>
       <h1>Search Opportunities</h1>
-
+<p><Link href="/search/saved">★ My saved</Link></p>
       <input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
