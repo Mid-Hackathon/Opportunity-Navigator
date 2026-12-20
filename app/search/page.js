@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
+
 
 export default function SearchPage() {
   const [query, setQuery] = useState("");
@@ -211,11 +213,30 @@ export default function SearchPage() {
             <b>Deadline:</b> {opp.deadline || "Not announced"}
           </p>
           <p>{opp.description}</p>
-          {opp.apply_url && (
-            <a href={opp.apply_url} target="_blank" rel="noreferrer">
-              Apply / Details →
-            </a>
-          )}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 8 }}>
+            <Link
+              href={`/opportunities/${opp.id}/eligibility`}
+              style={{ border: "1px solid #4a90e2", borderRadius: 6, padding: "6px 12px" }}
+            >
+              Check eligibility
+            </Link>
+            <Link
+              href={`/opportunities/${opp.id}/gap`}
+              style={{ border: "1px solid #4a90e2", borderRadius: 6, padding: "6px 12px" }}
+            >
+              Gap analysis
+            </Link>
+            {opp.apply_url && (
+              <a
+                href={opp.apply_url}
+                target="_blank"
+                rel="noreferrer"
+                style={{ padding: "6px 12px" }}
+              >
+                Apply / Details →
+              </a>
+            )}
+          </div>
         </div>
       ))}
     </div>
