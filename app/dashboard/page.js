@@ -58,12 +58,26 @@ async function DashboardContent() {
           </dd>
         </div>
       </dl>
-      <Link
-        className="mt-6 inline-block font-semibold text-emerald-700 underline hover:text-emerald-800"
-        href="/progress"
-      >
-        View your gap analysis progress
-      </Link>
+      <div className="mt-8 grid gap-3 sm:grid-cols-2">
+        <Link
+          className="rounded-lg bg-emerald-700 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-emerald-800 sm:col-span-2"
+          href="/search"
+        >
+          Search opportunities
+        </Link>
+        <Link
+          className="rounded-lg border border-emerald-700 px-4 py-3 text-center text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50"
+          href="/profile"
+        >
+          My profile
+        </Link>
+        <Link
+          className="rounded-lg border border-emerald-700 px-4 py-3 text-center text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50"
+          href="/progress"
+        >
+          Gap analysis progress
+        </Link>
+      </div>
       <div className="mt-8">
         <LogoutButton />
       </div>
