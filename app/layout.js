@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Script from "next/script";
 import "./globals.css";
 import AppNav from "./app-nav";
@@ -17,7 +18,9 @@ export default function RootLayout({ children }) {
         <Script id="theme-init" strategy="beforeInteractive">
           {themeScript}
         </Script>
-        <AppNav />
+        <Suspense fallback={null}>
+          <AppNav />
+        </Suspense>
         {children}
       </body>
     </html>
