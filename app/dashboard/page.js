@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "../../lib/supabase/server";
@@ -23,6 +24,7 @@ export default function DashboardPage() {
 }
 
 async function DashboardContent() {
+  await connection();
   const supabase = await createClient();
   const {
     data: { user },
@@ -75,6 +77,7 @@ async function DashboardContent() {
   ];
 
   const actions = [
+    { href: "/search", title: "Search opportunities", text: "Find scholarships and internships" },
     { href: "/profile/recommendations", title: "My recommendations", text: "See all ranked matches" },
     { href: "/profile", title: "Edit profile", text: "Update details or upload your CV" },
     { href: "/progress", title: "Gap analysis", text: "Track how to close your gaps" },

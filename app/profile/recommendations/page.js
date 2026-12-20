@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "../../../lib/supabase/server";
@@ -33,6 +34,7 @@ export default function RecommendationsPage() {
 }
 
 async function RecommendationsContent() {
+  await connection();
   const supabase = await createClient();
   const {
     data: { user },

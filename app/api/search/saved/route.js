@@ -34,6 +34,7 @@ export async function GET(request) {
 
   return NextResponse.json({ loggedIn: true, ids, results: opps || [] });
 }
+
 export async function POST(request) {
   const { opportunityId } = await request.json();
   const supabase = await createClient();
