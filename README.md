@@ -45,8 +45,9 @@ app/
   (auth)/forgot-password/
   (auth)/reset-password/
   dashboard/          Protected account dashboard
-  api/                API route placeholders
-  eligibility/        Eligibility page
+  api/                Eligibility and other API routes
+  opportunities/      Opportunity eligibility checks
+  share/              Public, read-only eligibility results
   gap-analyzer/       Gap analyzer page
   profile/            Profile page
   search/             Opportunity search page
@@ -55,6 +56,10 @@ lib/supabase/         Browser, server, and admin Supabase clients
 scripts/              Project scripts
 middleware.js         Supabase session refresh and page protection
 ```
+
+Eligibility checks compare a signed-in student's profile with an opportunity's
+structured requirements. Results can be shared through a public link; shared
+pages show the outcome and score without exposing profile information.
 
 ## Team workflow
 
