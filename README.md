@@ -46,15 +46,23 @@ app/
   (auth)/reset-password/
   dashboard/          Protected account dashboard
   api/                API route placeholders
+  opportunities/      Protected opportunity gap analysis
+  progress/           Protected improvement progress tracker
   eligibility/        Eligibility page
   gap-analyzer/       Gap analyzer page
   profile/            Profile page
   search/             Opportunity search page
 database/             Database assets and migrations
 lib/supabase/         Browser, server, and admin Supabase clients
+lib/gap.js            Requirement matching and improvement-step suggestions
 scripts/              Project scripts
 middleware.js         Supabase session refresh and page protection
 ```
+
+Use an opportunity's `/opportunities/[id]/gap` page to compare its requirements
+with your profile, get rule-based improvement suggestions, and update step
+statuses. The `/progress` page summarizes completed steps across analyzed
+opportunities.
 
 ## Team workflow
 

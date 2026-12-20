@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { createClient } from "../../lib/supabase/server";
 import LogoutButton from "./logout-button";
 
@@ -57,6 +58,12 @@ async function DashboardContent() {
           </dd>
         </div>
       </dl>
+      <Link
+        className="mt-6 inline-block font-semibold text-emerald-700 underline hover:text-emerald-800"
+        href="/progress"
+      >
+        View your gap analysis progress
+      </Link>
       <div className="mt-8">
         <LogoutButton />
       </div>
