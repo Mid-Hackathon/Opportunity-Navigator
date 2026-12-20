@@ -64,6 +64,20 @@ async function DashboardContent() {
       >
         View your gap analysis progress
       </Link>
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+        <Link
+          className="font-semibold text-emerald-700 underline hover:text-emerald-800"
+          href="/profile/recommendations"
+        >
+          My recommendations
+        </Link>
+        <Link
+          className="font-semibold text-emerald-700 underline hover:text-emerald-800"
+          href="/profile"
+        >
+          Edit profile
+        </Link>
+      </div>
       <div className="mt-8">
         <LogoutButton />
       </div>
