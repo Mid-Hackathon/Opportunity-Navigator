@@ -44,10 +44,12 @@ export async function middleware(request) {
     "/reset-password",
     "/auth/callback",
     "/api/search",
+    "/share",
   ];
   const isPublicRoute =
     publicRoutes.includes(pathname) ||
     pathname.startsWith("/search/") ||
+    pathname.startsWith("/share/") ||
     pathname.startsWith("/api/search/");
   const isApiRoute = pathname.startsWith("/api/");
 
