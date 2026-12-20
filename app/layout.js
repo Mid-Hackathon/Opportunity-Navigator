@@ -1,6 +1,6 @@
 import Script from "next/script";
 import "./globals.css";
-import ThemeToggle from "./theme-toggle";
+import AppNav from "./app-nav";
 
 export const metadata = {
   title: "Opportunity Navigator",
@@ -17,7 +17,7 @@ export default function RootLayout({ children }) {
         <Script id="theme-init" strategy="beforeInteractive">
           {themeScript}
         </Script>
-        <ThemeToggle />
+        <AppNav />
         {children}
       </body>
     </html>
