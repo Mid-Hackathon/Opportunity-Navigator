@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "../../lib/supabase/client";
+import CvUpload from "./cv-upload";
 
 const EDUCATION_LEVELS = ["Intermediate", "BS", "MS", "PhD"];
 
@@ -92,6 +93,32 @@ export default function ProfileForm({ initialProfile }) {
     return (event) => setForm({ ...form, [name]: event.target.value });
   }
 
+    function applyExtracted(data) {
+    setForm((current) => ({
+      ...current,
+      full_name: data.full_name || current.full_name,
+      education_level: EDUCATION_LEVELS.includes(data.education_level)
+        ? data.education_level
+        : current.education_level,
+      institution: data.institution || current.institution,
+      major: data.major || current.major,
+      cgpa: data.cgpa ?? current.cgpa,
+      graduation_year: data.graduation_year ?? current.graduation_year,
+      country: data.country || current.country,
+      bio: data.bio || current.bio,
+    }));
+
+    const merge = (existing, incoming) => {
+      const known = new Set(existing.map((item) => item.toLowerCase()));
+      return [
+        ...existing,
+        ...(incoming ?? []).filter((item) => !known.has(item.toLowerCase())),
+      ];
+    };
+    setSkills((current) => merge(current, data.skills));
+    setInterests((current) => merge(current, data.interests));
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
     setError("");
@@ -169,6 +196,7 @@ export default function ProfileForm({ initialProfile }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      <CvUpload onExtracted={applyExtracted} />
       <div>
         <label htmlFor="full_name" className={labelClass}>
           Full name
