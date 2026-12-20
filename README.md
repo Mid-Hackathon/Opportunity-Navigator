@@ -12,9 +12,17 @@ Supabase.
    npm install
    ```
 
-2. Copy `.env.example` to `.env.local` and add your Supabase and AI credentials.
-   Keep `SUPABASE_SECRET_KEY` and `AI_API_KEY` server-side; never expose them in
-   browser code or commit real credentials.
+2. Copy `.env.example` to `.env.local` and set the required authentication
+   variables:
+
+   ```text
+   NEXT_PUBLIC_SUPABASE_URL=your-project-url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-project-anon-key
+   ```
+
+   Authentication uses only the public anon key. Keep `SUPABASE_SECRET_KEY`
+   and `AI_API_KEY` server-side for existing server integrations, and never
+   commit real credentials. `.env.local` is ignored by git.
 
 3. Start the development server:
 
@@ -30,6 +38,9 @@ Supabase.
 app/
   (auth)/login/       Login page
   (auth)/signup/      Signup page
+  (auth)/forgot-password/
+  (auth)/reset-password/
+  dashboard/          Protected account dashboard
   api/                API route placeholders
   eligibility/        Eligibility page
   gap-analyzer/       Gap analyzer page
