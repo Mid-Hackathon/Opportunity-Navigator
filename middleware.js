@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
+import { getProfileDestination } from "./lib/profile";
 
 export async function middleware(request) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -33,27 +34,31 @@ export async function middleware(request) {
     data: { user },
   } = await supabase.auth.getUser();
   const pathname = request.nextUrl.pathname;
-  const isAuthPage = ["/login", "/signup"].includes(pathname);
   const isPublicPage = [
     "/",
+    "/search",
     "/login",
     "/signup",
     "/forgot-password",
     "/reset-password",
     "/auth/callback",
+    "/api/search",
   ].includes(pathname);
   const isApiRoute = pathname.startsWith("/api/");
 
   let redirectResponse;
 
-  if (user && isAuthPage) {
-    redirectResponse = NextResponse.redirect(
-      new URL("/dashboard", request.url),
-    );
-  }
-
   if (!user && !isPublicPage && !isApiRoute) {
     redirectResponse = NextResponse.redirect(new URL("/login", request.url));
+  }
+
+  if (user && pathname === "/dashboard") {
+    const destination = await getProfileDestination(supabase, user.id);
+    if (destination === "/profile") {
+      redirectResponse = NextResponse.redirect(
+        new URL(destination, request.url),
+      );
+    }
   }
 
   if (redirectResponse) {
