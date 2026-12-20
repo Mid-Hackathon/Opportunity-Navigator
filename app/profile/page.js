@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { createClient } from "../../lib/supabase/server";
 import ProfileForm from "./profile-form";
 
@@ -30,6 +31,12 @@ export default async function ProfilePage() {
           We use this to recommend scholarships and internships that fit you.
         </p>
         <ProfileForm initialProfile={profile} />
+                <Link
+          href="/profile/recommendations"
+          className="mt-4 block text-center text-sm font-medium text-emerald-700 hover:underline"
+        >
+          View my recommendations
+        </Link>
       </div>
     </main>
   );
