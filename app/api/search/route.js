@@ -142,6 +142,7 @@ export async function GET(request) {
 
   const level = searchParams.get("level") || filters.level;
   const category = searchParams.get("category") || filters.category;
+  const fundedOnly = searchParams.get("funded") === "true";
 
   const supabase = await createClient();
   let query = supabase.from("opportunities").select(COLUMNS);
@@ -155,6 +156,7 @@ export async function GET(request) {
   }
 
   const results = (data || [])
+    .filter((opp) => !fundedOnly || /fully funded/i.test(opp.funding || ""))
     .filter((opp) => {
       if (!filters.countries.length) return true;
       const country = (opp.country || "").toLowerCase();
