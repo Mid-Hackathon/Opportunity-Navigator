@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 
 const EXAMPLES = [
-  "europe mein fully funded masters",
+  " fully funded masters in europe",
   "phd scholarship in china",
   "masters in germany",
   "scholarships for computer science",
@@ -130,7 +130,7 @@ export default function SearchPage() {
           <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Search Opportunities
           </h1>
-
+<p><Link href="/search/saved">★ My saved</Link></p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <input
               value={query}
