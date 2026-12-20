@@ -15,9 +15,6 @@ function daysLeft(deadline) {
   return Math.ceil((end - new Date()) / (1000 * 60 * 60 * 24));
 }
 
-const fieldClass =
-  "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100";
-
 export default function SearchPage() {
   const [query, setQuery] = useState("");
   const [level, setLevel] = useState("");
@@ -123,269 +120,244 @@ export default function SearchPage() {
       ].filter(Boolean)
     : [];
 
+  const selectStyle = { padding: 6, marginRight: 8 };
+
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900">
-      <div className="mx-auto w-full max-w-3xl">
-        <p className="text-sm font-semibold tracking-wide text-emerald-700">
-          Opportunity Navigator
-        </p>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Search Opportunities
-          </h1>
-          <nav className="flex flex-wrap items-center gap-4 text-sm font-semibold">
-            <Link
-              href="/dashboard"
-              className="text-emerald-700 underline hover:text-emerald-800"
-            >
-              Dashboard
-            </Link>
-            <Link
-              href="/profile"
-              className="text-emerald-700 underline hover:text-emerald-800"
-            >
-              My profile
-            </Link>
-            <Link
-              href="/progress"
-              className="text-emerald-700 underline hover:text-emerald-800"
-            >
-              My progress
-            </Link>
-          </nav>
-        </div>
+    <div style={{ maxWidth: 760, margin: "40px auto", padding: 16 }}>
+      <h1>Search Opportunities</h1>
 
-        <section className="mt-6 rounded-2xl bg-white p-5 shadow-lg shadow-slate-200/70 sm:p-6">
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-              placeholder="e.g. europe mein fully funded masters"
-              className={`${fieldClass} w-full flex-1 py-3 text-base placeholder:text-slate-400`}
-            />
-            <button
-              onClick={() => handleSearch()}
-              className="rounded-lg bg-emerald-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800"
-            >
-              Search
-            </button>
-          </div>
+      <input
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+        placeholder="e.g. europe mein fully funded masters"
+        style={{ width: "70%", padding: 8 }}
+      />
+      <button
+        onClick={() => handleSearch()}
+        style={{ padding: 8, marginLeft: 8 }}
+      >
+        Search
+      </button>
 
-          <div className="mt-4 flex flex-wrap gap-2">
-            {EXAMPLES.map((ex) => (
-              <button
-                key={ex}
-                onClick={() => {
-                  setQuery(ex);
-                  handleSearch(ex);
-                }}
-                className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800 transition hover:bg-emerald-100"
-              >
-                {ex}
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5">
-            <select
-              value={level}
-              onChange={(e) => setLevel(e.target.value)}
-              className={fieldClass}
-            >
-              <option value="">All levels</option>
-              <option value="BS">Bachelors (BS)</option>
-              <option value="MS">Masters (MS)</option>
-              <option value="PhD">PhD</option>
-            </select>
-
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className={fieldClass}
-            >
-              <option value="">All types</option>
-              <option value="scholarship">Scholarship</option>
-              <option value="internship">Internship</option>
-              <option value="exchange">Exchange</option>
-            </select>
-
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-              className={fieldClass}
-            >
-              <option value="relevance">Sort: Relevance</option>
-              <option value="deadline">Sort: Deadline (soonest)</option>
-            </select>
-
-            <label className="flex items-center gap-2 text-sm text-slate-700">
-              <input
-                type="checkbox"
-                checked={fundedOnly}
-                onChange={(e) => setFundedOnly(e.target.checked)}
-                className="h-4 w-4 accent-emerald-700"
-              />
-              Fully funded only
-            </label>
-
-            <label className="flex items-center gap-2 text-sm text-slate-700">
-              <input
-                type="checkbox"
-                checked={includeClosed}
-                onChange={(e) => setIncludeClosed(e.target.checked)}
-                className="h-4 w-4 accent-emerald-700"
-              />
-              Include closed
-            </label>
-
-            <button
-              onClick={resetFilters}
-              className="text-sm font-semibold text-emerald-700 underline hover:text-emerald-800"
-            >
-              Reset
-            </button>
-          </div>
-        </section>
-
-        {loading && (
-          <p className="mt-5 text-sm text-slate-600">Searching...</p>
-        )}
-        {error && (
-          <p
-            role="alert"
-            className="mt-5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700"
+      <div style={{ marginTop: 10, display: "flex", flexWrap: "wrap", gap: 6 }}>
+        {EXAMPLES.map((ex) => (
+          <button
+            key={ex}
+            onClick={() => {
+              setQuery(ex);
+              handleSearch(ex);
+            }}
+            style={{
+              border: "1px solid #888",
+              borderRadius: 12,
+              padding: "2px 10px",
+              fontSize: 13,
+              background: "transparent",
+              cursor: "pointer",
+            }}
           >
-            {error}
-          </p>
-        )}
-        {saveMsg && (
-          <p className="mt-5 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">
-            {saveMsg}
-          </p>
-        )}
-
-        {chips.length > 0 && (
-          <div className="mt-5 flex flex-wrap gap-2">
-            {chips.map((c) => (
-              <span
-                key={c}
-                className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800"
-              >
-                {c}
-              </span>
-            ))}
-          </div>
-        )}
-
-        {summary && (
-          <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-6 text-emerald-900">
-            <b>AI summary:</b> {summary}
-          </div>
-        )}
-
-        {!loading && searched && !error && shown.length === 0 && (
-          <p className="mt-6 text-sm text-slate-600">No results found.</p>
-        )}
-
-        {shown.length > 0 && (
-          <p className="mt-6 text-sm font-medium text-slate-500">
-            {shown.length} results
-          </p>
-        )}
-
-        {shown.map((opp) => {
-          const days = daysLeft(opp.deadline);
-          return (
-            <article
-              key={opp.id}
-              className={`mt-4 rounded-2xl bg-white p-5 shadow-lg shadow-slate-200/70 sm:p-6 ${
-                opp.is_active === false ? "opacity-60" : ""
-              }`}
-            >
-              <h2 className="text-lg font-bold text-slate-900">
-                {opp.title}
-                {opp.is_active === false && (
-                  <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700">
-                    Closed
-                  </span>
-                )}
-                {opp.is_active !== false &&
-                  days !== null &&
-                  days >= 0 &&
-                  days <= 30 && (
-                    <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
-                      Closing soon · {days} days left
-                    </span>
-                  )}
-              </h2>
-              <p className="mt-1 text-sm text-slate-500">
-                {opp.organization} · {opp.country}
-              </p>
-
-              <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
-                <div>
-                  <dt className="font-medium text-slate-500">Type</dt>
-                  <dd className="text-slate-900">{opp.category}</dd>
-                </div>
-                <div>
-                  <dt className="font-medium text-slate-500">Levels</dt>
-                  <dd className="text-slate-900">
-                    {(opp.levels || []).join(", ") || "-"}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-medium text-slate-500">Funding</dt>
-                  <dd className="text-slate-900">
-                    {opp.funding || "Not specified"}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-medium text-slate-500">Deadline</dt>
-                  <dd className="text-slate-900">
-                    {opp.deadline || "Not announced"}
-                  </dd>
-                </div>
-              </dl>
-
-              <p className="mt-4 text-sm leading-6 text-slate-700">
-                {opp.description}
-              </p>
-
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <Link
-                  href={`/opportunities/${opp.id}/eligibility`}
-                  className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800"
-                >
-                  Check eligibility
-                </Link>
-                <Link
-                  href={`/opportunities/${opp.id}/gap`}
-                  className="rounded-lg border border-emerald-700 px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50"
-                >
-                  Gap analysis
-                </Link>
-                <button
-                  onClick={() => toggleSave(opp.id)}
-                  className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-                >
-                  {savedIds.includes(opp.id) ? "★ Saved" : "☆ Save"}
-                </button>
-                {opp.apply_url && (
-                  <a
-                    href={opp.apply_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-sm font-semibold text-emerald-700 underline hover:text-emerald-800"
-                  >
-                    Apply / Details →
-                  </a>
-                )}
-              </div>
-            </article>
-          );
-        })}
+            {ex}
+          </button>
+        ))}
       </div>
-    </main>
+
+      <div
+        style={{
+          marginTop: 12,
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          gap: 6,
+        }}
+      >
+        <select
+          value={level}
+          onChange={(e) => setLevel(e.target.value)}
+          style={selectStyle}
+        >
+          <option value="">All levels</option>
+          <option value="BS">Bachelors (BS)</option>
+          <option value="MS">Masters (MS)</option>
+          <option value="PhD">PhD</option>
+        </select>
+
+        <select
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          style={selectStyle}
+        >
+          <option value="">All types</option>
+          <option value="scholarship">Scholarship</option>
+          <option value="internship">Internship</option>
+          <option value="exchange">Exchange</option>
+        </select>
+
+        <select
+          value={sort}
+          onChange={(e) => setSort(e.target.value)}
+          style={selectStyle}
+        >
+          <option value="relevance">Sort: Relevance</option>
+          <option value="deadline">Sort: Deadline (soonest)</option>
+        </select>
+
+        <label style={{ marginRight: 8 }}>
+          <input
+            type="checkbox"
+            checked={fundedOnly}
+            onChange={(e) => setFundedOnly(e.target.checked)}
+          />{" "}
+          Fully funded only
+        </label>
+
+        <label style={{ marginRight: 8 }}>
+          <input
+            type="checkbox"
+            checked={includeClosed}
+            onChange={(e) => setIncludeClosed(e.target.checked)}
+          />{" "}
+          Include closed
+        </label>
+
+        <button onClick={resetFilters} style={{ padding: 6 }}>
+          Reset
+        </button>
+      </div>
+
+      {loading && <p>Searching...</p>}
+      {error && <p style={{ color: "red" }}>{error}</p>}
+      {saveMsg && <p style={{ color: "#e8a33d" }}>{saveMsg}</p>}
+
+      {chips.length > 0 && (
+        <div style={{ marginTop: 12 }}>
+          {chips.map((c) => (
+            <span
+              key={c}
+              style={{
+                border: "1px solid #888",
+                borderRadius: 12,
+                padding: "2px 10px",
+                marginRight: 6,
+                fontSize: 13,
+              }}
+            >
+              {c}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {summary && (
+        <div
+          style={{
+            background: "#1e2a3a",
+            color: "#e8f0ff",
+            padding: 12,
+            borderRadius: 8,
+            marginTop: 14,
+          }}
+        >
+          <b>AI summary:</b> {summary}
+        </div>
+      )}
+
+      {!loading && searched && !error && shown.length === 0 && (
+        <p>No results found.</p>
+      )}
+
+      {shown.length > 0 && (
+        <p style={{ opacity: 0.7, marginTop: 14 }}>{shown.length} results</p>
+      )}
+
+      {shown.map((opp) => (
+        <div
+          key={opp.id}
+          style={{
+            border: "1px solid #ccc",
+            borderRadius: 8,
+            padding: 14,
+            marginTop: 14,
+            opacity: opp.is_active === false ? 0.6 : 1,
+          }}
+        >
+          <h3 style={{ margin: 0 }}>
+            {opp.title}{" "}
+            {opp.is_active === false && (
+              <span style={{ fontSize: 12, color: "#c66" }}>(Closed)</span>
+            )}
+            {opp.is_active !== false &&
+              daysLeft(opp.deadline) !== null &&
+              daysLeft(opp.deadline) >= 0 &&
+              daysLeft(opp.deadline) <= 30 && (
+                <span
+                  style={{ fontSize: 12, color: "#e8a33d", marginLeft: 6 }}
+                >
+                  Closing soon · {daysLeft(opp.deadline)} days left
+                </span>
+              )}
+          </h3>
+          <p style={{ margin: "4px 0", opacity: 0.7 }}>
+            {opp.organization} · {opp.country}
+          </p>
+          <p style={{ margin: "4px 0" }}>
+            <b>Type:</b> {opp.category} &nbsp; <b>Levels:</b>{" "}
+            {(opp.levels || []).join(", ") || "-"}
+          </p>
+          <p style={{ margin: "4px 0" }}>
+            <b>Funding:</b> {opp.funding || "Not specified"} &nbsp;{" "}
+            <b>Deadline:</b> {opp.deadline || "Not announced"}
+          </p>
+          <p>{opp.description}</p>
+
+          <div
+            style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 8 }}
+          >
+            <Link
+              href={`/opportunities/${opp.id}/eligibility`}
+              style={{
+                border: "1px solid #4a90e2",
+                borderRadius: 6,
+                padding: "6px 12px",
+              }}
+            >
+              Check eligibility
+            </Link>
+            <Link
+              href={`/opportunities/${opp.id}/gap`}
+              style={{
+                border: "1px solid #4a90e2",
+                borderRadius: 6,
+                padding: "6px 12px",
+              }}
+            >
+              Gap analysis
+            </Link>
+            <button
+              onClick={() => toggleSave(opp.id)}
+              style={{
+                border: "1px solid #888",
+                borderRadius: 6,
+                padding: "6px 12px",
+                background: "transparent",
+                cursor: "pointer",
+              }}
+            >
+              {savedIds.includes(opp.id) ? "★ Saved" : "☆ Save"}
+            </button>
+            {opp.apply_url && (
+              <a
+                href={opp.apply_url}
+                target="_blank"
+                rel="noreferrer"
+                style={{ padding: "6px 12px" }}
+              >
+                Apply / Details →
+              </a>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
