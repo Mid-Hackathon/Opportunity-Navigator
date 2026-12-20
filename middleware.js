@@ -34,10 +34,14 @@ export async function middleware(request) {
     data: { user },
   } = await supabase.auth.getUser();
   const pathname = request.nextUrl.pathname;
-  const isPublicPage = ["/", "/login", "/signup"].includes(pathname);
+  const publicRoutes = ["/", "/login", "/signup", "/search", "/api/search"];
+  const isPublicRoute =
+    publicRoutes.includes(pathname) ||
+    pathname.startsWith("/search/") ||
+    pathname.startsWith("/api/search/");
   const isApiRoute = pathname.startsWith("/api/");
 
-  if (!user && !isPublicPage && !isApiRoute) {
+  if (!user && !isPublicRoute && !isApiRoute) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
