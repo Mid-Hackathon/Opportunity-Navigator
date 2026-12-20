@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 
 const EXAMPLES = [
-  " fully funded masters in europe",
+  "europe mein fully funded masters",
   "phd scholarship in china",
   "masters in germany",
   "scholarships for computer science",
