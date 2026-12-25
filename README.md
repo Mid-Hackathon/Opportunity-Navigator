@@ -74,6 +74,8 @@ After login or signup, users with an incomplete profile are sent to the
 temporary `/profile` page. Its completion button is a placeholder until the
 profile form is added.
 
+To access the website publically, you may use the following deployed link :
+ [https://opportunity-navigator-zali.vercel.app]
 ## Team workflow
 
 Each team member works on their own branch. Do not commit project changes
